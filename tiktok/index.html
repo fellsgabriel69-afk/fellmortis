@@ -13,7 +13,7 @@
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
 body.overlay{background:transparent}
 body{font-family:"Chakra Petch",sans-serif;color:var(--ink)}
-#stage{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px}
 canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 .abs{position:absolute}
 .glass{background:var(--card);border-radius:14px}
@@ -119,8 +119,8 @@ body.overlay #chat{background:transparent}
 const W=720,H=1280;
 const stage=document.getElementById('stage'),c=document.getElementById('bg'),x=c.getContext('2d');
 let S=1;
-// encaixa o palco em qualquer tamanho e desenha o fundo na resolução real da tela (fica nítido em 720p e 1080p)
-const fit=()=>{S=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${(innerWidth-W*S)/2}px,${(innerHeight-H*S)/2}px) scale(${S})`;const d=S*(devicePixelRatio||1);c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)};
+// zoom (não transform): o navegador redesenha textos e molduras no tamanho real da fonte, sem borrar
+const fit=()=>{S=Math.min(innerWidth/W,innerHeight/H);stage.style.zoom=S;stage.style.left=((innerWidth-W*S)/2/S)+'px';stage.style.top=((innerHeight-H*S)/2/S)+'px';const d=S*(devicePixelRatio||1);c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)};
 addEventListener('resize',fit);fit();
 
 // #overlay → a área do jogo fica transparente para a captura aparecer por baixo

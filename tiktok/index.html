@@ -30,18 +30,18 @@ canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 #moonG{right:22px;top:14px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,174,114,.32),transparent);animation:pulse 7s ease-in-out infinite}
 #moon{right:44px;top:30px;width:72px;height:72px;border-radius:50%;box-shadow:inset -17px 6px 0 0 #a07cff;filter:drop-shadow(0 0 14px rgba(154,107,255,.9));animation:pulse 7s ease-in-out infinite reverse}
 @keyframes pulse{50%{opacity:.65}}
-.top{left:0;right:0;top:108px;text-align:center}
+.top{left:0;right:0;top:100px;text-align:center}
 .top svg{width:46px;height:38px;filter:drop-shadow(0 0 8px var(--vio));animation:glow 3.5s ease-in-out infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 18px var(--vio2)) brightness(1.3)}}
-.top h1{font:400 68px/1 "Pirata One",serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff 20%,#cdb8ff 70%,#7fe0b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 16px rgba(106,36,255,.55));margin-top:2px}
-.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-weight:500;font-size:13px;letter-spacing:.6em;color:#bfe9d3}
+.top h1{font:400 78px/1 "Pirata One",serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff 20%,#cdb8ff 70%,#7fe0b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 16px rgba(106,36,255,.55));margin-top:2px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-weight:600;font-size:16px;letter-spacing:.5em;color:#bfe9d3}
 .orn i{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--vio2),var(--grn))}
 .orn i:last-child{transform:scaleX(-1)}
-.orn b{font-weight:500;margin-right:-.6em}
-#bio{left:50%;top:262px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 18px 7px 14px;border-radius:999px;white-space:nowrap;animation:bio 4s ease-in-out infinite}
-#bio svg{width:20px;height:20px}
-#bio small{font-size:11px;letter-spacing:.22em;color:var(--grn2);font-weight:600}
-#bio b{font:400 21px/1 "Pirata One",serif;letter-spacing:.04em}
+.orn b{font-weight:600;margin-right:-.5em}
+#bio{left:50%;top:262px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 22px 8px 18px;border-radius:999px;white-space:nowrap;animation:bio 4s ease-in-out infinite}
+#bio svg{width:26px;height:26px}
+#bio small{font-size:14px;letter-spacing:.18em;color:var(--grn2);font-weight:600}
+#bio b{font:400 28px/1 "Pirata One",serif;letter-spacing:.04em}
 @keyframes bio{50%{box-shadow:0 0 22px rgba(47,174,114,.55)}}
 </style>
 <div class="abs" id="moonG"></div><div class="abs" id="moon"></div>
@@ -59,8 +59,8 @@ canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 .corner{position:absolute;width:46px;height:46px;fill:none;stroke:var(--vio2);stroke-width:2;filter:drop-shadow(0 0 5px var(--vio))}
 .corner.tl{left:-9px;top:-9px}.corner.tr{right:-9px;top:-9px;transform:scaleX(-1)}
 .corner.bl{left:-9px;bottom:-9px;transform:scaleY(-1)}.corner.br{right:-9px;bottom:-9px;transform:scale(-1)}
-.label{position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:0 14px;line-height:22px;border-radius:6px;background:linear-gradient(90deg,var(--vio),#3b12a8);font-weight:600;font-size:11px;letter-spacing:.35em;box-shadow:0 0 14px rgba(106,36,255,.7)}
-#game{left:20px;top:316px;width:680px;height:383px}
+.label{position:absolute;left:50%;top:-15px;transform:translateX(-50%);padding:0 16px;line-height:28px;border-radius:7px;background:linear-gradient(90deg,var(--vio),#3b12a8);font-weight:700;font-size:14px;letter-spacing:.3em;box-shadow:0 0 14px rgba(106,36,255,.7)}
+#game{left:20px;top:334px;width:680px;height:383px}
 #game .wm{position:absolute;left:50%;top:50%;width:170px;transform:translate(-50%,-50%);opacity:.05}
 </style>
 <div class="frame" id="game">
@@ -74,14 +74,14 @@ canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 
 <!-- REDES -->
 <style>
-#socials{left:20px;top:722px;width:680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.soc{position:relative;display:flex;align-items:center;gap:10px;height:62px;padding:0 12px;animation:hl 9s infinite}
+#socials{left:20px;top:738px;width:680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.soc{position:relative;display:flex;align-items:center;gap:10px;height:80px;padding:0 12px;animation:hl 9s infinite}
 .soc:nth-child(2){animation-delay:3s}.soc:nth-child(3){animation-delay:6s}
 @keyframes hl{8%,25%{box-shadow:0 0 20px rgba(47,174,114,.55);transform:translateY(-2px)}0%,33%,100%{box-shadow:none;transform:none}}
-.soc svg{width:26px;height:26px;flex:none;fill:#efe9f7}
-.soc div{border-left:1px solid rgba(154,107,255,.45);padding-left:10px;min-width:0}
-.soc small{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--grn2);font-weight:600}
-.soc b{display:block;font:400 19px/1.1 "Pirata One",serif;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc svg{width:28px;height:28px;flex:none;fill:#efe9f7}
+.soc div{border-left:1px solid rgba(154,107,255,.45);padding-left:9px;min-width:0}
+.soc small{display:block;font-size:13px;letter-spacing:.16em;color:var(--grn2);font-weight:600}
+.soc b{display:block;font:400 23px/1.1 "Pirata One",serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <div class="abs" id="socials">
 <div class="soc glass"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><div><small>TIKTOK</small><b>VALUX.VTX</b></div></div>
@@ -91,19 +91,19 @@ canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 
 <!-- COMENTÁRIOS (onde o TikTok mostra os comentários) -->
 <style>
-#chat{left:20px;top:808px;width:680px;height:356px;border-radius:14px;background:linear-gradient(180deg,rgba(18,8,34,.55),rgba(6,16,11,.35));box-shadow:0 0 0 1px rgba(154,107,255,.35),inset 0 0 40px rgba(47,174,114,.08)}
+#chat{left:20px;top:846px;width:680px;height:318px;border-radius:14px;background:linear-gradient(180deg,rgba(18,8,34,.55),rgba(6,16,11,.35));box-shadow:0 0 0 1px rgba(154,107,255,.35),inset 0 0 40px rgba(47,174,114,.08)}
 #chat .label{left:22px;transform:none}
 body.overlay #chat{background:transparent}
 .thorn path{fill:#030106;stroke:rgba(154,107,255,.6);stroke-width:1.3;filter:drop-shadow(0 0 5px rgba(106,36,255,.6))}
 .thorn.g path{fill:#020604;stroke:rgba(47,174,114,.7);filter:drop-shadow(0 0 5px rgba(20,110,70,.8))}
 #vineT{right:0;top:4px;width:330px;height:96px}
-#vineC{right:16px;top:770px;width:170px;height:68px}
+#vineC{right:16px;top:806px;width:170px;height:68px}
 #crys{left:0;top:1150px;width:210px;height:118px}
 #crysG{right:4px;top:1176px;width:130px;height:72px}
 #crys g{filter:drop-shadow(0 0 7px #5a14f0);animation:cg 4s ease-in-out infinite}
 #crysG g{filter:drop-shadow(0 0 7px #14724a);animation:cg 5s ease-in-out infinite}
 @keyframes cg{50%{filter:drop-shadow(0 0 14px #7a3cff) brightness(1.35)}}
-#foot{left:200px;right:140px;top:1226px;text-align:center;white-space:nowrap;font-weight:500;font-size:10px;letter-spacing:.32em;color:#cfc6dd}
+#foot{left:190px;right:120px;top:1222px;text-align:center;white-space:nowrap;font-weight:600;font-size:13px;letter-spacing:.2em;color:#cfc6dd}
 #foot b{color:var(--grn)}#foot span{color:var(--vio2)}
 </style>
 <div class="abs" id="chat"><span class="label">COMENTÁRIOS</span></div>
@@ -126,14 +126,14 @@ addEventListener('resize',fit);fit();
 // #overlay → a área do jogo fica transparente para a captura aparecer por baixo
 const overlay=location.hash==='#overlay';
 if(overlay){document.body.classList.add('overlay');document.querySelector('#game .wm').style.display='none'}
-const hole=[20,316,680,383];
+const hole=[20,334,680,383];
 
 const R=Math.random;
-const clusters=[[20,360,1,0],[20,640,1,0],[700,690,-1,-1],[700,330,-1,0],[700,900,-1,0],[20,1060,1,0]];
+const clusters=[[20,380,1,0],[20,660,1,0],[700,710,-1,-1],[700,350,-1,0],[700,940,-1,0],[20,1080,1,0]];
 const pix=[];
 for(const [cx,cy,dx,dy] of clusters)for(let i=0;i<46;i++){const d=R()**1.6*100;pix.push({x:cx+dx*d*(.3+R()*.7),y:cy+(R()-.5)*170+dy*d*.6,s:[4,5,6,8][R()*4|0],a:(1-d/100)*.8,p:R()*6.28,g:R()<.45})}
 const spl=[];
-for(let i=0;i<60;i++){const a=R()*6.28,d=R()**2*140;spl.push({x:690+Math.cos(a)*d*.7,y:690+Math.sin(a)*d*.5,r:R()<.85?R()*1.8+.4:R()*4+2,o:.3+R()*.6,g:R()<.3})}
+for(let i=0;i<60;i++){const a=R()*6.28,d=R()**2*140;spl.push({x:690+Math.cos(a)*d*.7,y:708+Math.sin(a)*d*.5,r:R()<.85?R()*1.8+.4:R()*4+2,o:.3+R()*.6,g:R()<.3})}
 const fogs=Array.from({length:6},()=>({x:R()*W,y:R()*H,r:280+R()*260,vx:(R()-.5)*.16,g:R()<.5,a:.05+R()*.05}));
 const bits=Array.from({length:55},()=>({x:R()*W,y:R()*H,s:1.5+R()*3,v:.15+R()*.45,p:R()*6.28,g:R()<.5}));
 const stars=Array.from({length:60},()=>({x:R()*W,y:R()*H,r:R()*1.1+.2,p:R()*6.28}));

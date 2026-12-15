@@ -11,7 +11,7 @@
 :root{--bg:#06030b;--vio:#6a24ff;--vio2:#9a6bff;--grn:#2fae72;--grn2:#7fe0b0;--ink:#ece6f5;--card:linear-gradient(160deg,rgba(26,12,48,.85),rgba(8,18,14,.85))}
 *{box-sizing:border-box;margin:0}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
-body.overlay{background:transparent}
+html.overlay,body.overlay{background:transparent}
 body{font-family:"Chakra Petch",sans-serif;color:var(--ink)}
 #stage{position:absolute;left:0;top:0;width:720px;height:1280px}
 canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
@@ -125,7 +125,7 @@ addEventListener('resize',fit);fit();
 
 // #overlay → a área do jogo fica transparente para a captura aparecer por baixo
 const overlay=location.hash==='#overlay';
-if(overlay){document.body.classList.add('overlay');document.querySelector('#game .wm').style.display='none'}
+if(overlay){document.documentElement.classList.add('overlay');document.body.classList.add('overlay');document.querySelector('#game .wm').style.display='none'}
 const hole=[20,334,680,383];
 
 const R=Math.random;

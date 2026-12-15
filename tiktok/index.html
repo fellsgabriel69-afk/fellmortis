@@ -4,160 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fellmortis — layout TikTok</title>
-<meta name="claude:search" content="Cena animada vertical em 720x1280 para live no TikTok, em preto com violeta e verde escuro, névoa, pixels se desfazendo, espinhos, cristais, lua e morcegos. Tem moldura de jogo com cantos ornamentados, cartões de redes sociais, área de comentários e aviso de link na bio. Funciona no TikTok LIVE Studio ou OBS, nítido em qualquer resolução.">
+<meta name="claude:search" content="Layout vertical 720x1280 para live no TikTok no estilo elegante e minimalista: fundo preto fosco com faixa violeta suave, título FELLMORTIS grande, moldura de gameplay com cantos em roxo e verde, redes sociais em linha, aviso de link na bio e área de comentários. Funciona no TikTok LIVE Studio ou OBS, com modo overlay transparente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06030b;--vio:#6a24ff;--vio2:#9a6bff;--grn:#2fae72;--grn2:#7fe0b0;--ink:#ece6f5;--card:linear-gradient(160deg,rgba(26,12,48,.85),rgba(8,18,14,.85))}
+:root{--bg:#08060b;--vio:#6a24ff;--vio2:#9a6bff;--grn:#2fae72;--grn2:#7fe0b0;--ink:#efe9f7;--mut:#7d7390}
 *{box-sizing:border-box;margin:0}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
 html.overlay,body.overlay{background:transparent}
 body{font-family:"Chakra Petch",sans-serif;color:var(--ink)}
-#stage{position:absolute;left:0;top:0;width:720px;height:1280px}
-canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;background:var(--bg);overflow:hidden}
+.overlay #stage{background:transparent}
 .abs{position:absolute}
-.glass{background:var(--card);border-radius:14px}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(135deg,rgba(154,107,255,.9),rgba(47,174,114,.25) 45%,rgba(47,174,114,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ic{width:26px;height:26px;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="L" viewBox="10 0 540 450"><polygon points="20,42 212,42 212,88 100,88 168,185 226,185 226,232 190,232 226,300 226,372"/><polygon points="226,8 272,8 272,425 265,440 226,372"/><polygon points="302,42 532,42 515,88 348,88 348,358 300,440"/><polygon points="348,96 500,96 348,355 348,300 430,132 348,132"/></symbol>
+<symbol id="tk" viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></symbol>
+<symbol id="tw" viewBox="0 0 24 24"><path d="M4.3 2 3 5.4v14h4.6V22h2.6l2.5-2.6h3.8l5-5V2zm15.3 11.5-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.7V3.7h13.9zM16.7 6.6h-1.7v5h1.7zm-4.6 0h-1.7v5h1.7z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-8.4 0-10zm-2.1 12.3a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.6.4s-4.4.1-5.6-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.6s-.1-4.4.4-5.6A3.3 3.3 0 0 1 6.4 6.3C7.6 5.8 10.6 5.9 12 5.9s4.4-.1 5.6.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.6s.1 4.4-.4 5.6z"/></symbol>
+</defs></svg>
 <div id="stage">
-<canvas id="bg"></canvas>
 
-<!-- TOPO (a faixa de cima fica livre para os botões do TikTok) -->
+<!-- fundo: faixa violeta suave atrás do jogo + granulado -->
 <style>
-#moonG{right:22px;top:14px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,174,114,.32),transparent);animation:pulse 7s ease-in-out infinite}
-#moon{right:44px;top:30px;width:72px;height:72px;border-radius:50%;box-shadow:inset -17px 6px 0 0 #a07cff;filter:drop-shadow(0 0 14px rgba(154,107,255,.9));animation:pulse 7s ease-in-out infinite reverse}
-@keyframes pulse{50%{opacity:.65}}
-.top{left:0;right:0;top:100px;text-align:center}
-.top svg{width:46px;height:38px;filter:drop-shadow(0 0 8px var(--vio));animation:glow 3.5s ease-in-out infinite}
-@keyframes glow{50%{filter:drop-shadow(0 0 18px var(--vio2)) brightness(1.3)}}
-.top h1{font:400 78px/1 "Pirata One",serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff 20%,#cdb8ff 70%,#7fe0b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 16px rgba(106,36,255,.55));margin-top:2px}
-.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-weight:600;font-size:16px;letter-spacing:.5em;color:#bfe9d3}
-.orn i{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--vio2),var(--grn))}
-.orn i:last-child{transform:scaleX(-1)}
-.orn b{font-weight:600;margin-right:-.5em}
-#bio{left:50%;top:262px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 22px 8px 18px;border-radius:999px;white-space:nowrap;animation:bio 4s ease-in-out infinite}
-#bio svg{width:26px;height:26px}
-#bio small{font-size:14px;letter-spacing:.18em;color:var(--grn2);font-weight:600}
-#bio b{font:400 28px/1 "Pirata One",serif;letter-spacing:.04em}
-@keyframes bio{50%{box-shadow:0 0 22px rgba(47,174,114,.55)}}
+#band{left:0;right:0;top:300px;height:560px;background:radial-gradient(70% 55% at 50% 50%,#22104a,#12091f 55%,transparent 80%);animation:band 9s ease-in-out infinite}
+@keyframes band{50%{opacity:.75}}
+#band2{left:0;right:0;bottom:0;height:420px;background:radial-gradient(60% 70% at 50% 100%,rgba(47,174,114,.10),transparent 70%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.overlay #band,.overlay .grain{display:none}
+.overlay #gm{box-shadow:0 0 0 3000px var(--bg)}
+#gm~*{position:absolute;z-index:1}
+.grain{z-index:2}
 </style>
-<div class="abs" id="moonG"></div><div class="abs" id="moon"></div>
-<div class="abs top">
-<svg viewBox="10 0 540 450" fill="#7a3cff"><polygon points="20,42 212,42 212,88 100,88 168,185 226,185 226,232 190,232 226,300 226,372"/><polygon points="226,8 272,8 272,425 265,440 226,372"/><polygon points="302,42 532,42 515,88 348,88 348,358 300,440"/><polygon points="348,96 500,96 348,355 348,300 430,132 348,132"/></svg>
+<div class="abs" id="band"></div><div class="abs" id="band2"></div>
+
+<!-- topo -->
+<style>
+#logo{left:336px;top:96px;width:48px;height:40px;fill:var(--vio)}
+h1{position:absolute;left:0;right:0;top:142px;text-align:center;font:400 118px/1 "Pirata One",serif;color:var(--ink);letter-spacing:.01em}
+#sub{left:0;right:0;top:268px;text-align:center;font-weight:500;font-size:16px;letter-spacing:.9em;margin-right:-.9em;color:var(--mut)}
+#rule{left:310px;top:300px;width:100px;height:2px;background:linear-gradient(90deg,var(--vio),var(--grn))}
+</style>
+<svg class="abs" id="logo"><use href="#L"/></svg>
 <h1>FELLMORTIS</h1>
-<div class="orn"><i></i><b>COMUNIDADE</b><i></i></div>
-</div>
-<div class="abs glass" id="bio"><svg viewBox="0 0 24 24" fill="none" stroke="#7fe0b0" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 9l8 12 8-12z"/><path d="M4 9h16M9 9l3 12 3-12" stroke-width="1.2"/></svg><small>APOIE A LIVE</small><b>LINK NA BIO</b></div>
+<div class="abs" id="sub">COMUNIDADE</div>
+<div class="abs" id="rule"></div>
 
-<!-- JOGO -->
+<!-- jogo -->
 <style>
-.frame{position:absolute;border-radius:12px;box-shadow:0 0 0 1px rgba(154,107,255,.55),0 0 26px rgba(106,36,255,.35),inset 0 0 36px rgba(47,174,114,.12);animation:breathe 6s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:0 0 0 1px rgba(127,224,176,.7),0 0 34px rgba(47,174,114,.45),inset 0 0 44px rgba(47,174,114,.2)}}
-.corner{position:absolute;width:46px;height:46px;fill:none;stroke:var(--vio2);stroke-width:2;filter:drop-shadow(0 0 5px var(--vio))}
-.corner.tl{left:-9px;top:-9px}.corner.tr{right:-9px;top:-9px;transform:scaleX(-1)}
-.corner.bl{left:-9px;bottom:-9px;transform:scaleY(-1)}.corner.br{right:-9px;bottom:-9px;transform:scale(-1)}
-.label{position:absolute;left:50%;top:-15px;transform:translateX(-50%);padding:0 16px;line-height:28px;border-radius:7px;background:linear-gradient(90deg,var(--vio),#3b12a8);font-weight:700;font-size:14px;letter-spacing:.3em;box-shadow:0 0 14px rgba(106,36,255,.7)}
-#game{left:20px;top:334px;width:680px;height:383px}
-#game .wm{position:absolute;left:50%;top:50%;width:170px;transform:translate(-50%,-50%);opacity:.05}
+#gm{left:20px;top:340px;width:680px;height:400px;border:1px solid rgba(255,255,255,.14);border-radius:4px}
+#gm::before,#gm::after{content:"";position:absolute;width:90px;height:90px}
+#gm::before{left:-2px;top:-2px;border-left:3px solid var(--vio);border-top:3px solid var(--vio)}
+#gm::after{right:-2px;bottom:-2px;border-right:3px solid var(--grn);border-bottom:3px solid var(--grn)}
+#gm span{position:absolute;right:14px;top:-26px;font-weight:600;font-size:12px;letter-spacing:.45em;color:var(--mut)}
+#gm .wm{position:absolute;left:50%;top:50%;width:150px;height:125px;transform:translate(-50%,-50%);fill:#fff;opacity:.04}
+.overlay #gm .wm{display:none}
 </style>
-<div class="frame" id="game">
-<svg class="corner tl" viewBox="0 0 46 46"><path d="M2 44V14Q2 2 14 2h30M9 44V20q0-11 11-11h24"/><circle cx="9" cy="9" r="2.5" fill="#9a6bff"/></svg>
-<svg class="corner tr" viewBox="0 0 46 46"><path d="M2 44V14Q2 2 14 2h30M9 44V20q0-11 11-11h24"/><circle cx="9" cy="9" r="2.5" fill="#9a6bff"/></svg>
-<svg class="corner bl" viewBox="0 0 46 46"><path d="M2 44V14Q2 2 14 2h30M9 44V20q0-11 11-11h24"/><circle cx="9" cy="9" r="2.5" fill="#2fae72"/></svg>
-<svg class="corner br" viewBox="0 0 46 46"><path d="M2 44V14Q2 2 14 2h30M9 44V20q0-11 11-11h24"/><circle cx="9" cy="9" r="2.5" fill="#2fae72"/></svg>
-<span class="label">GAMEPLAY</span>
-<svg class="wm" viewBox="10 0 540 450" fill="#d9ccff"><polygon points="20,42 212,42 212,88 100,88 168,185 226,185 226,232 190,232 226,300 226,372"/><polygon points="226,8 272,8 272,425 265,440 226,372"/><polygon points="302,42 532,42 515,88 348,88 348,358 300,440"/><polygon points="348,96 500,96 348,355 348,300 430,132 348,132"/></svg>
-</div>
+<div class="abs" id="gm"><span>GAMEPLAY</span><svg class="wm"><use href="#L"/></svg></div>
 
-<!-- REDES -->
+<!-- redes + link na bio -->
 <style>
-#socials{left:20px;top:738px;width:680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.soc{position:relative;display:flex;align-items:center;gap:10px;height:80px;padding:0 12px;animation:hl 9s infinite}
-.soc:nth-child(2){animation-delay:3s}.soc:nth-child(3){animation-delay:6s}
-@keyframes hl{8%,25%{box-shadow:0 0 20px rgba(47,174,114,.55);transform:translateY(-2px)}0%,33%,100%{box-shadow:none;transform:none}}
-.soc svg{width:28px;height:28px;flex:none;fill:#efe9f7}
-.soc div{border-left:1px solid rgba(154,107,255,.45);padding-left:9px;min-width:0}
-.soc small{display:block;font-size:13px;letter-spacing:.16em;color:var(--grn2);font-weight:600}
-.soc b{display:block;font:400 23px/1.1 "Pirata One",serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#soc{left:20px;right:20px;top:768px;display:flex;justify-content:space-between;align-items:center}
+#soc div{display:flex;align-items:center;gap:10px}
+#soc svg{color:var(--vio2)}
+#soc small{display:block;font-weight:600;font-size:10px;letter-spacing:.3em;color:var(--mut)}
+#soc b{display:block;font:400 26px/1 "Pirata One",serif}
+#soc i{width:1px;height:34px;background:rgba(255,255,255,.12)}
+#bio{left:0;right:0;top:838px;text-align:center;font-weight:600;font-size:15px;letter-spacing:.35em;margin-right:-.35em;color:var(--grn2)}
+#bio b{color:#fff;font-weight:700}
+#bio::before,#bio::after{content:"";display:inline-block;vertical-align:middle;width:40px;height:1px;background:rgba(127,224,176,.5);margin:0 16px}
 </style>
-<div class="abs" id="socials">
-<div class="soc glass"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg><div><small>TIKTOK</small><b>VALUX.VTX</b></div></div>
-<div class="soc glass"><svg viewBox="0 0 24 24"><path d="M4.3 2 3 5.4v14h4.6V22h2.6l2.5-2.6h3.8l5-5V2zm15.3 11.5-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.7V3.7h13.9zM16.7 6.6h-1.7v5h1.7zm-4.6 0h-1.7v5h1.7z"/></svg><div><small>TWITCH</small><b>FELLMORTIS</b></div></div>
-<div class="soc glass"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-8.4 0-10zm-2.1 12.3a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.6.4s-4.4.1-5.6-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.6s-.1-4.4.4-5.6A3.3 3.3 0 0 1 6.4 6.3C7.6 5.8 10.6 5.9 12 5.9s4.4-.1 5.6.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.6s.1 4.4-.4 5.6z"/></svg><div><small>INSTAGRAM</small><b>VANTXZ_</b></div></div>
+<div class="abs" id="soc">
+<div><svg class="ic"><use href="#tk"/></svg><span><small>TIKTOK</small><b>VALUX.VTX</b></span></div><i></i>
+<div><svg class="ic"><use href="#tw"/></svg><span><small>TWITCH</small><b>FELLMORTIS</b></span></div><i></i>
+<div><svg class="ic"><use href="#ig"/></svg><span><small>INSTAGRAM</small><b>VANTXZ_</b></span></div>
 </div>
+<div class="abs" id="bio">APOIE A LIVE — <b>LINK NA BIO</b></div>
 
-<!-- COMENTÁRIOS (onde o TikTok mostra os comentários) -->
+<!-- comentários (onde o TikTok mostra os comentários) -->
 <style>
-#chat{left:20px;top:846px;width:680px;height:318px;border-radius:14px;background:linear-gradient(180deg,rgba(18,8,34,.55),rgba(6,16,11,.35));box-shadow:0 0 0 1px rgba(154,107,255,.35),inset 0 0 40px rgba(47,174,114,.08)}
-#chat .label{left:22px;transform:none}
-body.overlay #chat{background:transparent}
-.thorn path{fill:#030106;stroke:rgba(154,107,255,.6);stroke-width:1.3;filter:drop-shadow(0 0 5px rgba(106,36,255,.6))}
-.thorn.g path{fill:#020604;stroke:rgba(47,174,114,.7);filter:drop-shadow(0 0 5px rgba(20,110,70,.8))}
-#vineT{right:0;top:4px;width:330px;height:96px}
-#vineC{right:16px;top:806px;width:170px;height:68px}
-#crys{left:0;top:1150px;width:210px;height:118px}
-#crysG{right:4px;top:1176px;width:130px;height:72px}
-#crys g{filter:drop-shadow(0 0 7px #5a14f0);animation:cg 4s ease-in-out infinite}
-#crysG g{filter:drop-shadow(0 0 7px #14724a);animation:cg 5s ease-in-out infinite}
-@keyframes cg{50%{filter:drop-shadow(0 0 14px #7a3cff) brightness(1.35)}}
-#foot{left:190px;right:120px;top:1222px;text-align:center;white-space:nowrap;font-weight:600;font-size:13px;letter-spacing:.2em;color:#cfc6dd}
-#foot b{color:var(--grn)}#foot span{color:var(--vio2)}
+#cm{left:20px;top:890px;width:680px;height:310px;border-top:1px solid rgba(255,255,255,.12)}
+#cm span{position:absolute;top:14px;left:0;font-weight:600;font-size:12px;letter-spacing:.45em;color:var(--mut)}
+#cm::after{content:"";position:absolute;left:0;top:-1px;width:90px;height:2px;background:var(--grn)}
+#foot{left:0;right:0;bottom:36px;text-align:center;font-weight:500;font-size:12px;letter-spacing:.6em;margin-right:-.6em;color:#5b5370}
 </style>
-<div class="abs" id="chat"><span class="label">COMENTÁRIOS</span></div>
-<svg class="abs thorn" id="vineT" viewBox="0 0 520 150"><path d="M520 18C440 30 380 10 320 40S210 70 150 58 60 80 0 70l2 6c60 8 100-8 150-6s110 0 170-24 120-14 198-26z"/><path d="M300 47l-8-22 16 18zM230 62l-4-24 14 21zM160 59l-10 20 4-21zM410 26l-6-20 14 17zM90 72l-6 18 1-19zM360 34l6 22-12-19zM470 22l-2 22-6-21z"/><path d="M330 38c-8 18-6 40 4 60l-4 2c-10-22-12-42-4-62zM180 60c4 14 2 28-6 40l-4-2c8-12 10-24 6-36zM450 22c10 14 14 30 12 50h-4c2-18-2-34-12-48z"/></svg>
-<svg class="abs thorn g" id="vineC" viewBox="0 0 220 90"><path d="M220 10c-50 4-80 20-120 22S30 50 0 70l4 4c30-18 60-34 98-36s70-18 118-22z"/><path d="M150 22l-4-18 12 15zM90 34l6 18-12-15zM40 52l-10-14 14 10zM180 14l6 16-12-12z"/></svg>
-<svg class="abs" id="crys" viewBox="0 0 360 200"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6bff"/><stop offset=".5" stop-color="#2a0a6a"/><stop offset="1" stop-color="#05020a"/></linearGradient></defs><g stroke="rgba(200,170,255,.6)" stroke-width="1.2"><polygon fill="url(#cg)" points="170,200 150,70 178,10 204,72 190,200"/><polygon fill="url(#cg)" points="130,200 98,104 116,58 146,110 150,200"/><polygon fill="url(#cg)" points="210,200 222,96 252,60 262,118 236,200"/><polygon fill="url(#cg)" points="80,200 62,140 78,114 98,150 100,200"/><polygon fill="url(#cg)" points="250,200 270,140 300,124 296,170 276,200"/><polygon fill="#030106" stroke="none" points="0,200 40,176 110,186 180,172 260,184 330,174 360,200"/></g></svg>
-<svg class="abs" id="crysG" viewBox="0 0 200 110"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd69c"/><stop offset=".5" stop-color="#0d3d27"/><stop offset="1" stop-color="#020604"/></linearGradient></defs><g stroke="rgba(130,230,180,.55)" stroke-width="1.2"><polygon fill="url(#gg)" points="96,110 84,36 100,4 116,38 108,110"/><polygon fill="url(#gg)" points="70,110 52,58 64,34 82,62 84,110"/><polygon fill="url(#gg)" points="122,110 130,54 148,36 152,70 138,110"/><polygon fill="#020604" stroke="none" points="20,110 60,98 110,104 160,96 190,110"/></g></svg>
-<div class="abs" id="foot">COMUNIDADE <b>×</b> <span>IMPERFEITO É REAL</span></div>
+<div class="abs" id="cm"><span>COMENTÁRIOS</span></div>
+<div class="abs" id="foot">IMPERFEITO É REAL</div>
+<div class="grain"></div>
 </div>
 
 <script>
 {
-const W=720,H=1280;
-const stage=document.getElementById('stage'),c=document.getElementById('bg'),x=c.getContext('2d');
-let S=1;
-// zoom (não transform): o navegador redesenha textos e molduras no tamanho real da fonte, sem borrar
-const fit=()=>{S=Math.min(innerWidth/W,innerHeight/H);stage.style.zoom=S;stage.style.left=((innerWidth-W*S)/2/S)+'px';stage.style.top=((innerHeight-H*S)/2/S)+'px';const d=S*(devicePixelRatio||1);c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)};
+const W=720,H=1280,stage=document.getElementById('stage');
+// zoom (não transform): o navegador redesenha tudo no tamanho real da fonte, sem borrar
+const fit=()=>{const S=Math.min(innerWidth/W,innerHeight/H);stage.style.zoom=S;stage.style.left=((innerWidth-W*S)/2/S)+'px';stage.style.top=((innerHeight-H*S)/2/S)+'px'};
 addEventListener('resize',fit);fit();
-
-// #overlay → a área do jogo fica transparente para a captura aparecer por baixo
-const overlay=location.hash==='#overlay';
-if(overlay){document.documentElement.classList.add('overlay');document.body.classList.add('overlay');document.querySelector('#game .wm').style.display='none'}
-const hole=[20,334,680,383];
-
-const R=Math.random;
-const clusters=[[20,380,1,0],[20,660,1,0],[700,710,-1,-1],[700,350,-1,0],[700,940,-1,0],[20,1080,1,0]];
-const pix=[];
-for(const [cx,cy,dx,dy] of clusters)for(let i=0;i<46;i++){const d=R()**1.6*100;pix.push({x:cx+dx*d*(.3+R()*.7),y:cy+(R()-.5)*170+dy*d*.6,s:[4,5,6,8][R()*4|0],a:(1-d/100)*.8,p:R()*6.28,g:R()<.45})}
-const spl=[];
-for(let i=0;i<60;i++){const a=R()*6.28,d=R()**2*140;spl.push({x:690+Math.cos(a)*d*.7,y:708+Math.sin(a)*d*.5,r:R()<.85?R()*1.8+.4:R()*4+2,o:.3+R()*.6,g:R()<.3})}
-const fogs=Array.from({length:6},()=>({x:R()*W,y:R()*H,r:280+R()*260,vx:(R()-.5)*.16,g:R()<.5,a:.05+R()*.05}));
-const bits=Array.from({length:55},()=>({x:R()*W,y:R()*H,s:1.5+R()*3,v:.15+R()*.45,p:R()*6.28,g:R()<.5}));
-const stars=Array.from({length:60},()=>({x:R()*W,y:R()*H,r:R()*1.1+.2,p:R()*6.28}));
-const bats=Array.from({length:5},(_,i)=>({x:R()*W,y:i<3?30+R()*230:720+R()*420,v:.4+R()*.6,s:.4+R()*.45,p:R()*6.28,dir:R()<.5?1:-1,g:i%2}));
-let t=0;
-const bat=b=>{const f=Math.sin(t/6+b.p);x.save();x.translate(b.x,b.y+Math.sin(t/40+b.p)*6);x.scale(b.s*b.dir,b.s);x.fillStyle='#020104';x.strokeStyle=b.g?'rgba(90,220,150,.85)':'rgba(170,130,255,.85)';x.lineWidth=1.6;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-14,-14-f*12,-34,-6-f*16);x.quadraticCurveTo(-26,0,-22,6);x.quadraticCurveTo(-14,2,-10,8);x.quadraticCurveTo(-6,4,0,10);x.quadraticCurveTo(6,4,10,8);x.quadraticCurveTo(14,2,22,6);x.quadraticCurveTo(26,0,34,-6-f*16);x.quadraticCurveTo(14,-14-f*12,0,0);x.fill();x.stroke();x.beginPath();x.arc(0,2,4,0,7);x.fill();x.restore()};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const draw=()=>{
- t++;
- x.globalCompositeOperation='source-over';
- const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b0518');bg.addColorStop(.5,'#06030b');bg.addColorStop(1,'#040a07');x.fillStyle=bg;x.fillRect(0,0,W,H);
- for(const s of stars){x.fillStyle=`rgba(220,210,255,${.15+.35*Math.abs(Math.sin(t/70+s.p))})`;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
- x.globalCompositeOperation='lighter';
- for(const f of fogs){f.x+=f.vx;if(f.x<-f.r)f.x=W+f.r;if(f.x>W+f.r)f.x=-f.r;const g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);g.addColorStop(0,f.g?`rgba(12,95,58,${f.a*1.3})`:`rgba(80,20,210,${f.a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2)}
- x.globalCompositeOperation='source-over';
- for(const q of pix){const a=q.a*(.55+.45*Math.sin(t/50+q.p));x.fillStyle=q.g?`rgba(40,160,100,${a})`:`rgba(110,40,255,${a})`;x.fillRect(q.x,q.y,q.s,q.s)}
- for(const s of spl){x.fillStyle=s.g?`rgba(40,170,105,${s.o})`:`rgba(120,50,255,${s.o})`;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
- for(const b of bits){b.y-=b.v;b.x+=Math.sin(t/80+b.p)*.2;if(b.y<-6){b.y=H+6;b.x=R()*W}x.fillStyle=b.g?`rgba(90,210,140,${.2+.35*Math.abs(Math.sin(t/45+b.p))})`:`rgba(170,130,255,${.25+.4*Math.abs(Math.sin(t/45+b.p))})`;x.fillRect(b.x,b.y,b.s,b.s)}
- for(const b of bats){b.x+=b.v*b.dir;if(b.x>W+50)b.x=-50;if(b.x<-50)b.x=W+50;bat(b)}
- const v=x.createRadialGradient(W/2,H/2,320,W/2,H/2,820);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=v;x.fillRect(0,0,W,H);
- if(overlay){x.save();x.beginPath();x.roundRect(...hole,12);x.clip();x.clearRect(...hole);x.restore()}
- if(!still)requestAnimationFrame(draw);
-};
-draw();
+// #overlay → fundo transparente atrás do jogo e dos comentários
+if(location.hash==='#overlay'){document.documentElement.classList.add('overlay');document.body.classList.add('overlay')}
 }
 </script>
 </body>
